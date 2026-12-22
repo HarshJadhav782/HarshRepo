@@ -3,7 +3,10 @@ pipeline {
 
     stages{
         stage('terraform'){
-
+            sh '''
+            terraform init
+            terraform plan
+            '''
         }
     }
 
