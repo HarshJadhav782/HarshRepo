@@ -7,69 +7,74 @@ pipeline {
         }
     }
 
-    // tools {
-    //     jdk 'jdk-27'
-    // }
+    tools {
+        jdk 'jdk-27'
+    }
 
-    // parameters {
-    //     string(name: 'TARGET', defaultValue: 'dev', description: 'Environment value')
-    //     choice(name: 'LEVEL', choices: ['quick', 'full'], description: 'How much to run')
-    //     booleanParam(name: 'Fail_on_purpose', defaultValue: false, description: 'Fail the build')
-    // }
 
-    // environment {
-    //     APP_NAME = 'sre-lab'
-    //     greetings = "building ${env.JOB_NAME}"
-    // }
 
-    // stages {
-    //     stage('Always run') {
-    //         steps {
-    //             echo "Target is ${params.TARGET}, level is ${params.LEVEL}"
-    //         }
-    //     }
+    parameters {
+        string(name: 'TARGET', defaultValue: 'dev', description: 'Environment value')
+        choice(name: 'LEVEL', choices: ['quick', 'full'], description: 'How much to run')
+        booleanParam(name: 'Fail_on_purpose', defaultValue: false, description: 'Fail the build')
+    }
 
-    //     stage('when full') {
-    //         when {
-    //             expression { params.LEVEL == 'full' }
-    //         }
-    //         steps {
-    //             echo "Running the full set"
-    //         }
-    //     }
+    environment {
+        APP_NAME = 'sre-lab'
+        greetings = "building ${env.JOB_NAME}"
+        AWS_DEFAULT_REGION = 'us-east-1'
+       AWS_ACCESS_KEY_ID  = credentials('user4-accesskey')
+        AWS_SECRET_ACCESS_KEY = credentials('user4-secretkey')
+    }
 
-    //     stage('printing hostname') {
-    //         steps {
-    //             sh 'hostname'
-    //         }
-    //     }
+    stages {
+        stage('Always run') {
+            steps {
+                echo "Target is ${params.TARGET}, level is ${params.LEVEL}"
+            }
+        }
 
-    //     stage('info') {
-    //         steps {
-    //             echo "${greetings}, build number ${env.BUILD_NUMBER}"
-    //         }
-    //     }
+        stage('when full') {
+            when {
+                expression { params.LEVEL == 'full' }
+            }
+            steps {
+                echo "Running the full set"
+            }
+        }
 
-    //     stage('Tools') {
-    //         steps {
-    //             sh '''
-    //             export PATH="$JAVA_HOME/bin:$PATH"
-    //             git --version
-    //             docker --version
-    //             terraform --version
-    //             python3 --version
-    //             java --version
-    //             '''
-    //         }
-    //     }
+        stage('printing hostname') {
+            steps {
+                sh 'hostname'
+            }
+        }
 
-    //     stage('Check Purposeful Fail') {
-    //         when {
-    //             expression { params.Fail_on_purpose == true }
-    //         }
-    //         steps {
-    //             error('Failing build on purpose as requested!')
-    //         }
-    //     }
-    // }
+        stage('info') {
+            steps {
+                echo "${greetings}, build number ${env.BUILD_NUMBER}"
+            }
+        }
+
+        stage('Tools') {
+            steps {
+                sh '''
+                export PATH="$JAVA_HOME/bin:$PATH"
+                git --version
+                docker --version
+                terraform --version
+                python3 --version
+                java --version
+                '''
+            }
+        }
+
+        stage('Check Purposeful Fail') {
+            when {
+                expression { params.Fail_on_purpose == true }
+            }
+            steps {
+                error('Failing build on purpose as requested!')
+            }
+        }
+    }
 }
