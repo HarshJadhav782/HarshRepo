@@ -62,7 +62,6 @@ pipeline {
             }
         }
 
-<<<<<<< HEAD
         stage('info') {
             steps {
                 echo "${greetings}, build number ${env.BUILD_NUMBER}"
@@ -92,7 +91,6 @@ pipeline {
         }
     }
 }
-=======
     //     stage('Check Purposeful Fail') {
     //         when {
     //             expression { params.Fail_on_purpose == true }
@@ -102,5 +100,4 @@ pipeline {
     //         }
     //     }
     // }
-}
->>>>>>> f2fe7e7d7847ec6ade854e45bd8159b346f659a3
+
