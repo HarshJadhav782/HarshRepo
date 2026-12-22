@@ -37,7 +37,7 @@ resource "aws_security_group" "rdp" {
 
 # 3. IAM Role & Instance Profile
 resource "aws_iam_role" "role" {
-  name = "HarshJadhav-EC2"
+  name = "Harsh-EC2-Role"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
