@@ -5,8 +5,8 @@ pipeline {
     stage('Terraform Init & Plan') {
         steps {
            sh '''
-             terraform init -input=false
-             terraform plan -input=false -out=tfplan
+             terraform init 
+             terraform plan 
              '''
          }
      }
