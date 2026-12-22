@@ -1,25 +1,23 @@
 pipeline {
     agent { label 'agent-shared-1' }
 
-    stages{
-        stage('terraform'){
-            steps{
-                sh '''
-            terraform init
-            terraform plan
+   stages {
+    stage('Terraform Init & Plan') {
+        steps {
+            sh '''
+            terraform init -input=false
+            terraform plan -input=false -out=tfplan
             '''
-            }
-            
-        }
-        stage('terraform'){
-            steps{
-                sh '''
-                 terraform apply
-                '''
-            } 
         }
     }
-
+    stage('Terraform Apply') {
+        steps {
+            sh '''
+            terraform apply -input=false -auto-approve tfplan
+            '''
+        }
+    }
+}
     
 
     // tools {
