@@ -11,9 +11,6 @@ pipeline {
             }
             
         }
-    }
-
-    stages{
         stage('terraform'){
             steps{
                 sh '''
@@ -22,6 +19,8 @@ pipeline {
             } 
         }
     }
+
+    
 
     // tools {
     //     jdk 'jdk-27'
