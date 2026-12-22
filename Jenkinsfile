@@ -1,11 +1,24 @@
 pipeline {
     agent { label 'agent-shared-1' }
 
-    stages{
-        stage('terraform'){
-
+   stages {
+    stage('Terraform Init & Plan') {
+        steps {
+           sh '''
+             terraform init 
+             terraform plan 
+             '''
+         }
+     }
+    stage('Terraform Apply') {
+        steps {
+            sh '''
+            terraform apply -auto-approve
+            '''
         }
     }
+}
+    
 
     tools {
         jdk 'jdk-27'
@@ -49,6 +62,7 @@ pipeline {
             }
         }
 
+<<<<<<< HEAD
         stage('info') {
             steps {
                 echo "${greetings}, build number ${env.BUILD_NUMBER}"
@@ -78,3 +92,15 @@ pipeline {
         }
     }
 }
+=======
+    //     stage('Check Purposeful Fail') {
+    //         when {
+    //             expression { params.Fail_on_purpose == true }
+    //         }
+    //         steps {
+    //             error('Failing build on purpose as requested!')
+    //         }
+    //     }
+    // }
+}
+>>>>>>> f2fe7e7d7847ec6ade854e45bd8159b346f659a3
