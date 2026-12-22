@@ -17,7 +17,7 @@ pipeline {
         stage('terraform'){
             steps{
                 sh '''
-                terraform apply
+                 terraform apply
                 '''
             } 
         }
