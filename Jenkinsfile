@@ -13,6 +13,16 @@ pipeline {
         }
     }
 
+    stages{
+        stage('terraform'){
+            steps{
+                sh '''
+                terraform apply
+                '''
+            } 
+        }
+    }
+
     // tools {
     //     jdk 'jdk-27'
     // }
